@@ -46,7 +46,8 @@ jobs:
       - name: Build frontend dist (required for go:embed)
         run: |
           cd upstream/web
-          bun install --frozen-lockfile
+          # Upstream lockfile may not match every Bun minor; frozen install fails in CI.
+          bun install
           bun run build
 
       - name: Build binaries and packages
